@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Env Latch fixture</title>
+    <style>
+      body { margin: 0; font: 14px/1.5 system-ui, sans-serif; color: #1f2937; }
+      header { display: flex; align-items: center; gap: 16px; height: 48px; padding: 0 16px; background: #0f172a; color: #e2e8f0; }
+      header nav a { color: #93c5fd; margin-right: 12px; }
+      main { padding: 24px 16px; max-width: 720px; }
+      code { background: #f1f5f9; padding: 1px 4px; border-radius: 3px; }
+      li { margin: 4px 0; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Fixture app</strong>
+      <nav><a href="/apps/foo?x=1">/apps/foo?x=1</a><a href="/">/</a></nav>
+    </header>
+    <main>
+      <p>Host <code id="host"></code>, path <code id="path"></code></p>
+      <p>Open these with the dev build loaded (<code>npm run dev</code>):</p>
+      <ul id="links"></ul>
+      <p><button id="fs" type="button">Toggle fullscreen</button></p>
+      <p style="height: 150vh">Tall content to test scrolling.</p>
+    </main>
+    <script>
+      const port = location.port ? `:${location.port}` : '';
+      document.getElementById('host').textContent = location.host;
+      document.getElementById('path').textContent = location.pathname + location.search + location.hash;
+      const hosts = [
+        'argocd.dev.shop.localhost',
+        'argocd.test.shop.localhost',
+        'argocd.prod.shop.localhost',
+        'grafana.dev.shop.localhost',
+        'argocd.qa.media.localhost',
+        'example.localhost',
+      ];
+      const list = document.getElementById('links');
+      for (const h of hosts) {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `http://${h}${port}/apps/foo?x=1`;
+        a.textContent = a.href;
+        li.append(a);
+        list.append(li);
+      }
+      document.getElementById('fs').addEventListener('click', () => {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else document.documentElement.requestFullscreen();
+      });
+    </script>
+  </body>
+</html>

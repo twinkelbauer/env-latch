@@ -1,0 +1,25 @@
+{
+  "name": "env-latch",
+  "description": "Shows which environment a page belongs to and lets you switch between environments and services.",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "wxt -b firefox",
+    "build": "wxt build -b firefox",
+    "build:chrome": "wxt build -b chrome",
+    "zip": "wxt zip -b firefox",
+    "check": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "fixture": "node scripts/fixture.mjs",
+    "postinstall": "wxt prepare"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wxt": "^0.21.5"
+  }
+}
